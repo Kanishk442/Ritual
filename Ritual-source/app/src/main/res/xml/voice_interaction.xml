@@ -1,0 +1,5 @@
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sessionService="com.kanishk.ritual.AssistSessionService"
+    android:recognitionService="com.kanishk.ritual.StubRecognitionService"
+    android:settingsActivity="com.kanishk.ritual.MainActivity"
+    android:supportsAssist="true" />

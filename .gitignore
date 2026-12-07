@@ -1,0 +1,18 @@
+﻿*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*.aab
+Ritual.apk
+gemini_generated_video_0e6885a2.mp4
+"Ritual (8).zip"
