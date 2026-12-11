@@ -1,661 +1,267 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ritual — Intelligent Voice & Automation Companion for Android</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#09090b',
-            surface: '#111115',
-            surfaceLight: '#18181f',
-            amberGlow: '#f59e0b',
-            indigoAccent: '#6366f1',
-          },
-          animation: {
-            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-            'float': 'float 6s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-8px)' },
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #09090b;
-      color: #f4f4f5;
-      overflow-x: hidden;
-    }
-    .glass-card {
-      background: rgba(24, 24, 31, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .placeholder-dropzone {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(245, 158, 11, 0.04),
-        rgba(245, 158, 11, 0.04) 12px,
-        rgba(99, 102, 241, 0.04) 12px,
-        rgba(99, 102, 241, 0.04) 24px
-      );
-    }
-    .hero-gradient {
-      background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, rgba(99, 102, 241, 0.08) 38%, rgba(9, 9, 11, 0) 70%);
-    }
-    .phone-shadow {
-      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.85), 0 0 40px -10px rgba(245, 158, 11, 0.18);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritual Â· Your morning, spoken</title>
+<meta name="description" content="Ritual is an Android routine assistant: spoken morning briefings, Catch Me Up, location automation and screenshot-to-task. No ads, no accounts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23E68E6C'/%3E%3Cstop offset='.5' stop-color='%23A94F86'/%3E%3Cstop offset='1' stop-color='%23573771'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23g)'/%3E%3Cpath d='M28 58a22 22 0 0 1 44 0z' fill='%23fff'/%3E%3Crect x='14' y='62' width='72' height='4' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--dawn:#E68E6C;--rose:#A94F86;--plum:#573771;--night:#1C1426;--deep:#130D1B;--ink:#F6EEF2;--mute:#BFAFC4;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.05)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--deep);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:#F3B59B}
+a:focus-visible,button:focus-visible{outline:2px solid var(--dawn);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:rgba(19,13,27,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-family:"Bricolage Grotesque";font-size:20px;margin-right:auto}
+nav a.l{color:var(--mute);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--ink)}
+@media(max-width:700px){nav a.l{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.p{background:var(--ink);color:var(--night)}
+.btn.s{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.4)}
+.hero{background:linear-gradient(180deg,#3a2140 0%,#6b3a6e 38%,#c26a73 72%,#E68E6C 100%)}
+.hero .wrap{padding:84px 22px 0;text-align:center}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:800;max-width:12ch;margin:22px auto 18px}
+.hero p.lead{font-size:clamp(18px,2.2vw,21px);max-width:54ch;margin:0 auto 30px;color:#fbe9ef}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero small{display:block;margin-top:14px;color:#fde3d8;font-size:14px}
+.horizon{height:120px;margin-top:70px;background:linear-gradient(180deg,rgba(19,13,27,0),var(--deep))}
+section{padding:90px 0}
+section>.wrap>h2{font-size:clamp(32px,5vw,48px);margin-bottom:14px}
+section>.wrap>p.intro{color:var(--mute);max-width:60ch;margin-bottom:40px}
+.video{aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.feat div{background:var(--deep);padding:28px}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+.feat h3{font-size:21px;margin-bottom:8px}
+.feat p{color:var(--mute);font-size:16px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.key{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.key h3{font-size:26px;margin-bottom:6px}
+.key .use{color:var(--mute);margin-bottom:20px;font-size:16px}
+.key ol{padding-left:22px}
+.key li{margin-bottom:10px}
+.key li::marker{color:var(--dawn);font-weight:700}
+code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:.9em}
+.note{margin-top:26px;padding:18px 22px;border-left:3px solid var(--dawn);background:var(--card);border-radius:0 14px 14px 0;color:var(--mute);font-size:16px}
+.perm{width:100%;border-collapse:collapse}
+.perm th,.perm td{text-align:left;padding:15px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.perm th{color:var(--mute);font-weight:500}
+.perm td:first-child{font-weight:600}
+.perm td:last-child{color:var(--mute)}
+.tbl{overflow-x:auto}
+.policy{max-width:70ch}
+.policy h3{font-size:22px;margin:34px 0 10px}
+.policy p,.policy li{color:var(--mute)}
+.policy ul{padding-left:22px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body>
 
-  <!-- Toast Notification (Replaces alert()) -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
-    <div class="glass-card border-amber-500/40 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
-      <span class="flex h-2.5 w-2.5 rounded-full bg-amber-400 animate-ping"></span>
-      <p id="toast-message" class="text-sm text-zinc-200 font-medium"></p>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E68E6C"/><stop offset=".5" stop-color="#A94F86"/><stop offset="1" stop-color="#573771"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="url(#rg)"/>
+      <g stroke="#fff" stroke-width="3.6" stroke-linecap="round">
+        <line x1="50" y1="20" x2="50" y2="29"/><line x1="25" y1="33" x2="31" y2="39"/><line x1="75" y1="33" x2="69" y2="39"/>
+      </g>
+      <path d="M28 59a22 22 0 0 1 44 0z" fill="#fff"/>
+      <rect x="14" y="62" width="72" height="3.6" rx="1.8" fill="#fff"/>
+      <rect x="28" y="72" width="44" height="3.2" rx="1.6" fill="#fff" opacity=".55"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg width="32" height="32"><use href="#logo"/></svg>Ritual</a>
+    <a class="l" href="#features">Features</a>
+    <a class="l" href="#setup">Setup</a>
+    <a class="l" href="#permissions">Permissions</a>
+    <a class="l" href="#privacy">Privacy</a>
+    <a class="btn p" href="#download" style="padding:9px 18px;font-size:15px">Download</a>
   </div>
+</nav>
 
-  <!-- Navigation Header -->
-  <header class="sticky top-0 z-40 border-b border-white/5 bg-obsidian/80 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <!-- Custom SVG App Icon inspired by ic_launcher_foreground.xml -->
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 p-0.5 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
-          <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
-            <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="8" class="opacity-40" />
-              <path d="M12 7v5l3 3" stroke-linecap="round" stroke-linejoin="round" />
-              <circle cx="12" cy="12" r="2" fill="currentColor" />
-            </svg>
-          </div>
-        </div>
-        <div>
-          <span class="font-bold text-lg tracking-tight text-white">Ritual</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-zinc-400 border border-white/10">Android</span>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
-        <a href="#features" class="hover:text-white transition-colors">Capabilities</a>
-        <a href="#preview" class="hover:text-white transition-colors">Interactive Preview</a>
-        <a href="#architecture" class="hover:text-white transition-colors">Codebase</a>
-      </nav>
-
-      <div class="flex items-center gap-3">
-        <a href="#promo-video" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-2 rounded-xl border border-white/10 hover:bg-white/5 text-zinc-300 transition-colors">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-          Watch Demo
-        </a>
-        <a href="#download-apk" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20 transition-all">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          Get APK
-        </a>
-      </div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <svg width="112" height="112" role="img" aria-label="Ritual logo"><use href="#logo"/></svg>
+    <h1>Your morning, spoken.</h1>
+    <p class="lead">Ritual wakes you with a short spoken briefing, reads out what you missed, and handles the small phone chores of your day on its own.</p>
+    <div class="cta" id="download">
+      <a class="btn p" href="Ritual.apk">Download APK</a>
+      <a class="btn s" href="#setup">Set up in 5 minutes</a>
     </div>
-  </header>
+    <small>Android 8.0 or later. Free, no ads, no account.</small>
+  </div>
+  <div class="horizon"></div>
+</header>
 
-  <!-- Hero Section -->
-  <section class="relative hero-gradient pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-card text-xs font-mono text-amber-300 mb-6">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span>com.kanishk.ritual &bull; Native Kotlin Architecture</span>
-        </div>
-
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
-          Your Daily Rhythm, <br class="hidden sm:block" />
-          <span class="bg-gradient-to-r from-amber-300 via-orange-400 to-indigo-400 bg-clip-text text-transparent">
-            Automated by Voice &amp; Context.
-          </span>
-        </h1>
-
-        <p class="text-base sm:text-lg text-zinc-400 leading-relaxed mb-10 max-w-2xl mx-auto">
-          Ritual combines system-level Android Voice Interaction, Accessibility-powered automation, curated daily briefings, and glanceable home-screen task widgets into one lightweight, privacy-first companion.
-        </p>
-      </div>
-
-      <!-- ===================================================================== -->
-      <!-- [1] DEDICATED APK DOWNLOAD PLACEHOLDER SECTION                        -->
-      <!-- DEVELOPER INSTRUCTIONS: Replace the '#' in href="#YOUR_APK_URL" and   -->
-      <!-- update the version/size text below once your release APK is hosted.   -->
-      <!-- ===================================================================== -->
-      <div id="download-apk" class="max-w-3xl mx-auto mb-14 scroll-mt-24">
-        <div class="glass-card placeholder-dropzone rounded-3xl p-6 sm:p-8 border-2 border-dashed border-amber-500/40 relative overflow-hidden">
-          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div class="space-y-2">
-              <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                APK Release Slot
-              </div>
-              <h2 class="text-xl sm:text-2xl font-bold text-white">Download Ritual for Android</h2>
-              <p class="text-sm text-zinc-400">
-                Direct sideload package &bull; <span class="font-mono text-zinc-300">com.kanishk.ritual</span> &bull; Android 8.0+ (API 26+)
-              </p>
-              <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-mono text-zinc-500">
-                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/5">Version: v1.0.0-release</span>
-                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/5">Size: ~TBD MB</span>
-                <span class="px-2 py-0.5 rounded bg-white/5 border border-white/5">SHA-256: Pending Build</span>
-              </div>
-            </div>
-
-            <!-- APK Download Action Button (Drop your direct .apk link in href) -->
-            <div class="w-full md:w-auto flex flex-col items-stretch sm:items-center gap-2 shrink-0">
-              <a
-                id="apk-download-btn"
-                href="#replace-with-apk-url"
-                onclick="handleApkPlaceholderClick(event)"
-                class="group inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 font-bold text-sm sm:text-base shadow-xl shadow-amber-500/25 transition-all active:scale-[0.98]"
-              >
-                <svg class="w-5 h-5 transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                </svg>
-                <span>Download APK</span>
-              </a>
-              <span class="text-[11px] font-mono text-zinc-500 text-center">[APK DOWNLOAD LINK PLACEHOLDER]</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===================================================================== -->
-      <!-- [2] DEDICATED PROMO VIDEO PLACEHOLDER CONTAINER (16:9 WIDESCREEN)     -->
-      <!-- DEVELOPER INSTRUCTIONS: Replace the inner placeholder div below with  -->
-      <!-- your YouTube <iframe> or HTML5 <video src="promo.mp4" controls> tag.  -->
-      <!-- ===================================================================== -->
-      <div id="promo-video" class="max-w-4xl mx-auto scroll-mt-24">
-        <div class="relative rounded-3xl p-1.5 bg-gradient-to-b from-white/15 via-white/5 to-transparent shadow-2xl">
-          <div class="relative aspect-video w-full rounded-[20px] bg-surface border-2 border-dashed border-indigo-400/35 placeholder-dropzone overflow-hidden flex flex-col items-center justify-center p-6 text-center group">
-            
-            <!-- Ambient Decorative Grid / Glow -->
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12),transparent_65%)] pointer-events-none"></div>
-
-            <!-- Interactive Play Button Trigger -->
-            <button
-              type="button"
-              onclick="showToast('Promo Video Slot Ready: Embed your YouTube iframe or MP4 <video> inside #promo-video.')"
-              aria-label="Play Promo Video Placeholder"
-              class="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/10 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/20 hover:border-amber-400 flex items-center justify-center backdrop-blur-md shadow-2xl transition-all duration-300 group-hover:scale-105 mb-5"
-            >
-              <svg class="w-8 h-8 sm:w-10 sm:h-10 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </button>
-
-            <div class="relative z-10 max-w-md space-y-2">
-              <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
-                [PROMO VIDEO EMBED PLACEHOLDER &bull; 16:9]
-              </span>
-              <h3 class="text-lg sm:text-xl font-semibold text-white">
-                App Walkthrough &amp; Voice Automation Demo
-              </h3>
-              <p class="text-xs sm:text-sm text-zinc-400">
-                Drop your <code class="font-mono text-zinc-300">&lt;iframe&gt;</code> (YouTube / Vimeo) or native <code class="font-mono text-zinc-300">&lt;video&gt;</code> embed inside this container to showcase Ritual in action.
-              </p>
-            </div>
-
-            <!-- Corner Technical Spec Badges -->
-            <div class="hidden sm:flex items-center justify-between w-full px-6 pb-4 absolute bottom-0 left-0 text-[11px] font-mono text-zinc-500">
-              <span>RES: 1920&times;1080 (16:9)</span>
-              <span>CONTAINER: #promo-video</span>
-            </div>
-          </div>
-        </div>
+<main>
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="video">
+        <video controls playsinline preload="metadata" src="gemini_generated_video_0e6885a2.mp4">Your browser canâ€™t play this video.</video>
       </div>
     </div>
   </section>
 
-  <!-- Core Capabilities Section (Mapped directly to Kotlin modules) -->
-  <section id="features" class="py-20 px-4 sm:px-6 border-t border-white/5 bg-surface/40">
-    <div class="max-w-6xl mx-auto">
-      <div class="max-w-2xl mb-14">
-        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">System Architecture</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">
-          Engineered Deep Into Android.
-        </h2>
-        <p class="text-zinc-400 text-sm sm:text-base">
-          Every module in <code class="font-mono text-zinc-300">com.kanishk.ritual</code> is purpose-built for low-latency voice triggers, hands-free UI automation, and glanceable daily organization.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Feature 1: Voice Interaction -->
-        <div class="glass-card rounded-3xl p-6 hover:border-amber-500/30 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/5 text-zinc-400">Voice.kt</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">System Voice Interaction</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-            Registers as a native Android Voice Interaction Service (<code class="font-mono text-xs text-zinc-300">voice_interaction.xml</code>), enabling instant hands-free command parsing and conversational triggers.
-          </p>
-          <div class="text-xs font-mono text-amber-300/80">res/xml/voice_interaction.xml</div>
-        </div>
-
-        <!-- Feature 2: Smart Automation -->
-        <div class="glass-card rounded-3xl p-6 hover:border-indigo-500/30 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/5 text-zinc-400">Auto.kt</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Accessibility Automation</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-            Powered by Android Accessibility Services (<code class="font-mono text-xs text-zinc-300">a11y_config.xml</code>) to execute multi-step device workflows, UI navigation, and context-aware actions automatically.
-          </p>
-          <div class="text-xs font-mono text-indigo-300/80">res/xml/a11y_config.xml</div>
-        </div>
-
-        <!-- Feature 3: Daily Briefings -->
-        <div class="glass-card rounded-3xl p-6 hover:border-emerald-500/30 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/5 text-zinc-400">Brief.kt</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Curated Daily Brief</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-            Synthesizes your morning agenda, priority tasks, and contextual reminders into a crisp, distraction-free daily briefing ready the moment your day starts.
-          </p>
-          <div class="text-xs font-mono text-emerald-300/80">37.5 KB Core Briefing Engine</div>
-        </div>
-
-        <!-- Feature 4: Home Screen Task Widget -->
-        <div class="glass-card rounded-3xl p-6 hover:border-sky-500/30 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <rect x="3" y="4" width="18" height="16" rx="3"/>
-                <path stroke-linecap="round" d="M7 9h10M7 13h6"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/5 text-zinc-400">task_widget.xml</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Pill-Styled Task Widget</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-            Glanceable home-screen AppWidget crafted with custom rounded drawables (<code class="font-mono text-xs text-zinc-300">widget_pill.xml</code>, <code class="font-mono text-xs text-zinc-300">widget_bg.xml</code>) for zero-friction task checkoffs.
-          </p>
-          <div class="text-xs font-mono text-sky-300/80">res/layout/widget_tasks.xml</div>
-        </div>
-
-        <!-- Feature 5: Persistent Background Services -->
-        <div class="glass-card rounded-3xl p-6 hover:border-purple-500/30 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/5 text-zinc-400">Services.kt</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Resilient Background Engine</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-            Dedicated lifecycle-aware Android services keep scheduled rituals, triggers, and widget state synchronized reliably without draining battery.
-          </p>
-          <div class="text-xs font-mono text-purple-300/80">Logic.kt &bull; Services.kt</div>
-        </div>
-
-        <!-- Feature 6: Privacy-First Local Data -->
-        <div class="glass-card rounded-3xl p-6 hover:border-rose-500/30 transition-all">
-          <div class="flex items-center justify-between mb-5">
-            <div class="w-11 h-11 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-              </svg>
-            </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-white/5 text-zinc-400">Data.kt</span>
-          </div>
-          <h3 class="text-lg font-bold text-white mb-2">Local-First State &amp; Backup</h3>
-          <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-            Structured local storage with explicit Android Auto Backup &amp; Data Extraction rules (<code class="font-mono text-xs text-zinc-300">data_rules.xml</code>, <code class="font-mono text-xs text-zinc-300">backup_rules.xml</code>).
-          </p>
-          <div class="text-xs font-mono text-rose-300/80">Privacy-Scoped Persistence</div>
-        </div>
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="intro">Built for the first hour of your day and the small things that slip after it.</p>
+      <div class="feat">
+        <div><h3>Spoken morning briefing</h3><p>Your alarm ends with a calm voice reading the weather, meetings, tasks and anything due today.</p></div>
+        <div><h3>Catch Me Up</h3><p>Hear your important notifications, emails and missed calls as one tidy list, read aloud.</p></div>
+        <div><h3>Routines and checklists</h3><p>Make bed, shower, workout. Tick through your steps from a home-screen widget.</p></div>
+        <div><h3>Places that change your phone</h3><p>Go silent at college, switch Wi-Fi at home, get a sunscreen nudge when you head out.</p></div>
+        <div><h3>Screenshot to task</h3><p>Screenshot a ticket, bill or chat and Ritual turns it into a task or reminder.</p></div>
+        <div><h3>Focus mode</h3><p>Dock your phone in landscape while charging for a clock, tasks and a timer, with calls-only Do Not Disturb.</p></div>
+        <div><h3>Bills and birthdays</h3><p>Rent, recharge and bill reminders, plus birthday alerts with a ready WhatsApp wish.</p></div>
+        <div><h3>Voice assistant</h3><p>Set Ritual as your default assistant and run commands hands-free.</p></div>
+        <div><h3>Medicines and daily goals</h3><p>Gentle reminders for medicines and the goals you set for the day, so the small things donâ€™t slip.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive App Experience Simulator -->
-  <section id="preview" class="py-20 px-4 sm:px-6 border-t border-white/5">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <!-- Left Column: Interactive Tab Controls -->
-        <div class="lg:col-span-6 space-y-6">
-          <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Interactive Experience</span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
-            Designed for Effortless Daily Flow.
-          </h2>
-          <p class="text-zinc-400 text-sm sm:text-base">
-            Switch between Ritual’s three core surfaces to preview how <code class="font-mono text-zinc-300">UI.kt</code>, <code class="font-mono text-zinc-300">Brief.kt</code>, <code class="font-mono text-zinc-300">Voice.kt</code>, and <code class="font-mono text-zinc-300">widget_tasks.xml</code> work together on your device.
-          </p>
-
-          <div class="space-y-3 pt-2" role="tablist">
-            <button
-              type="button"
-              onclick="switchSimTab('brief')"
-              id="tab-btn-brief"
-              class="sim-tab-btn w-full text-left p-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 transition-all"
-            >
-              <div class="flex items-center justify-between">
-                <span class="font-semibold text-white">1. Morning Daily Brief</span>
-                <span class="text-xs font-mono text-amber-400">Brief.kt</span>
-              </div>
-              <p class="text-xs text-zinc-400 mt-1">Curated summary of today’s schedule, focus blocks, and weather/context cues.</p>
-            </button>
-
-            <button
-              type="button"
-              onclick="switchSimTab('voice')"
-              id="tab-btn-voice"
-              class="sim-tab-btn w-full text-left p-4 rounded-2xl border border-white/10 bg-surface/60 hover:bg-surface transition-all"
-            >
-              <div class="flex items-center justify-between">
-                <span class="font-semibold text-white">2. Voice &amp; A11y Automation</span>
-                <span class="text-xs font-mono text-indigo-400">Voice.kt + Auto.kt</span>
-              </div>
-              <p class="text-xs text-zinc-400 mt-1">Trigger multi-step routines hands-free using system voice recognition.</p>
-            </button>
-
-            <button
-              type="button"
-              onclick="switchSimTab('widget')"
-              id="tab-btn-widget"
-              class="sim-tab-btn w-full text-left p-4 rounded-2xl border border-white/10 bg-surface/60 hover:bg-surface transition-all"
-            >
-              <div class="flex items-center justify-between">
-                <span class="font-semibold text-white">3. Home Screen Task Pill Widget</span>
-                <span class="text-xs font-mono text-sky-400">widget_tasks.xml</span>
-              </div>
-              <p class="text-xs text-zinc-400 mt-1">Interactive home-screen widget with rounded pill containers and instant check-offs.</p>
-            </button>
-          </div>
+  <section id="setup" style="background:linear-gradient(180deg,var(--deep),var(--night))">
+    <div class="wrap">
+      <h2>Set up your AI keys</h2>
+      <p class="intro">Ritual uses two free AI services. You bring your own keys, so nothing runs through a server of ours. Each takes about two minutes.</p>
+      <div class="keys">
+        <div class="key">
+          <h3>Groq</h3>
+          <p class="use">Writes your briefings, summarises Catch Me Up and understands voice commands.</p>
+          <ol>
+            <li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.</li>
+            <li>Sign in with Google, GitHub or email.</li>
+            <li>Tap <strong>Create API Key</strong> and name it <code>Ritual</code>.</li>
+            <li>Copy the key. It starts with <code>gsk_</code> and is shown only once.</li>
+            <li>In Ritual, open <strong>Settings â†’ API keys</strong>, paste it into <strong>Groq key</strong> and tap <strong>Save</strong>.</li>
+          </ol>
         </div>
-
-        <!-- Right Column: Android Phone Mockup -->
-        <div class="lg:col-span-6 flex justify-center">
-          <div class="w-full max-w-[340px] rounded-[42px] bg-zinc-900 p-3 border border-white/15 phone-shadow">
-            <div class="bg-obsidian rounded-[32px] overflow-hidden border border-white/5 min-h-[560px] flex flex-col justify-between p-5 relative">
-              
-              <!-- Status Bar -->
-              <div class="flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-4">
-                <span>9:41</span>
-                <div class="w-20 h-4 bg-zinc-900 rounded-full border border-white/5"></div>
-                <span>5G &bull; 98%</span>
-              </div>
-
-              <!-- Screen 1: Daily Brief -->
-              <div id="sim-screen-brief" class="sim-screen space-y-4 flex-1">
-                <div class="flex items-center justify-between">
-                  <div>
-                    <p class="text-xs text-amber-400 font-mono">TUESDAY BRIEF</p>
-                    <h4 class="text-xl font-bold text-white">Good Morning</h4>
-                  </div>
-                  <span class="px-2.5 py-1 rounded-full text-[11px] bg-amber-500/15 text-amber-300 font-medium">3 Rituals</span>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-500/5 border border-amber-500/20">
-                  <p class="text-xs font-mono text-amber-300 mb-1">FOCUS SUMMARY</p>
-                  <p class="text-sm text-zinc-200 leading-relaxed">
-                    Deep work block starts at 10:00 AM. Do Not Disturb &amp; silent notifications armed automatically.
-                  </p>
-                </div>
-
-                <div class="space-y-2.5">
-                  <p class="text-xs font-mono text-zinc-500 uppercase">Up Next</p>
-                  <div class="p-3 rounded-xl bg-surfaceLight border border-white/5 flex items-center justify-between">
-                    <div>
-                      <p class="text-sm font-medium text-white">Morning Standup &amp; Sync</p>
-                      <p class="text-xs text-zinc-400">09:30 AM &bull; Auto-unmute</p>
-                    </div>
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                  </div>
-                  <div class="p-3 rounded-xl bg-surfaceLight border border-white/5 flex items-center justify-between">
-                    <div>
-                      <p class="text-sm font-medium text-white">Review Ritual v1.0 APK</p>
-                      <p class="text-xs text-zinc-400">11:15 AM &bull; High Priority</p>
-                    </div>
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Screen 2: Voice & Automation -->
-              <div id="sim-screen-voice" class="sim-screen hidden space-y-4 flex-1">
-                <div>
-                  <p class="text-xs text-indigo-400 font-mono">VOICE INTERACTION</p>
-                  <h4 class="text-xl font-bold text-white">Listening...</h4>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-center space-y-3">
-                  <div class="w-14 h-14 mx-auto rounded-full bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-indigo-300 animate-pulse">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2"/></svg>
-                  </div>
-                  <p class="text-sm font-medium text-white">“Start my Deep Work ritual”</p>
-                  <p class="text-xs text-indigo-300 font-mono">Matched Intent &rarr; Auto.kt</p>
-                </div>
-
-                <div class="space-y-2">
-                  <p class="text-xs font-mono text-zinc-500 uppercase">Executing Actions</p>
-                  <div class="p-2.5 rounded-xl bg-surfaceLight border border-white/5 flex items-center gap-2.5 text-xs text-zinc-300">
-                    <span class="text-emerald-400">&#10003;</span> Enabled Focus DND Profile
-                  </div>
-                  <div class="p-2.5 rounded-xl bg-surfaceLight border border-white/5 flex items-center gap-2.5 text-xs text-zinc-300">
-                    <span class="text-emerald-400">&#10003;</span> Pinned Tasks to Home Widget
-                  </div>
-                  <div class="p-2.5 rounded-xl bg-surfaceLight border border-white/5 flex items-center gap-2.5 text-xs text-zinc-300">
-                    <span class="text-amber-400">&#9679;</span> Queued 12:30 PM Break Alert
-                  </div>
-                </div>
-              </div>
-
-              <!-- Screen 3: Home Screen Widget -->
-              <div id="sim-screen-widget" class="sim-screen hidden space-y-4 flex-1">
-                <div>
-                  <p class="text-xs text-sky-400 font-mono">HOME SCREEN WIDGET</p>
-                  <h4 class="text-xl font-bold text-white">widget_tasks.xml</h4>
-                </div>
-
-                <!-- Simulated Android Launcher Widget Card (widget_bg.xml + widget_pill.xml) -->
-                <div class="p-4 rounded-[24px] bg-zinc-900/95 border border-white/10 shadow-inner space-y-2.5">
-                  <div class="flex items-center justify-between pb-1">
-                    <span class="text-xs font-bold tracking-wide text-amber-400 uppercase">Ritual Tasks</span>
-                    <span id="widget-counter" class="text-[11px] font-mono text-zinc-400">1/3 Done</span>
-                  </div>
-
-                  <button type="button" onclick="toggleWidgetTask(this)" class="widget-pill w-full px-3.5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition-all">
-                    <span class="text-xs text-zinc-400 line-through">Morning hydration &amp; brief</span>
-                    <span class="w-4 h-4 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center text-[10px] font-bold">&#10003;</span>
-                  </button>
-
-                  <button type="button" onclick="toggleWidgetTask(this)" class="widget-pill w-full px-3.5 py-2.5 rounded-full bg-surfaceLight hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition-all">
-                    <span class="text-xs text-zinc-100">Test accessibility automation</span>
-                    <span class="w-4 h-4 rounded-full border border-zinc-500"></span>
-                  </button>
-
-                  <button type="button" onclick="toggleWidgetTask(this)" class="widget-pill w-full px-3.5 py-2.5 rounded-full bg-surfaceLight hover:bg-white/10 border border-white/10 flex items-center justify-between text-left transition-all">
-                    <span class="text-xs text-zinc-100">Publish release APK link</span>
-                    <span class="w-4 h-4 rounded-full border border-zinc-500"></span>
-                  </button>
-                </div>
-
-                <p class="text-[11px] text-zinc-500 text-center">
-                  Tap any pill above to test interactive task completion.
-                </p>
-              </div>
-
-              <!-- Bottom Navigation Pill inside Mockup -->
-              <div class="pt-4 mt-4 border-t border-white/5 flex items-center justify-around text-[11px] font-mono text-zinc-500">
-                <button type="button" onclick="switchSimTab('brief')" class="hover:text-amber-400 transition-colors">Brief</button>
-                <button type="button" onclick="switchSimTab('voice')" class="hover:text-indigo-400 transition-colors">Voice</button>
-                <button type="button" onclick="switchSimTab('widget')" class="hover:text-sky-400 transition-colors">Widget</button>
-              </div>
-            </div>
-          </div>
+        <div class="key">
+          <h3>Google Gemini</h3>
+          <p class="use">Reads your screenshots and turns them into tasks and reminders.</p>
+          <ol>
+            <li>Open <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a>.</li>
+            <li>Sign in with your Google account and accept the terms.</li>
+            <li>Tap <strong>Create API key</strong>. Pick an existing project or let it create one.</li>
+            <li>Copy the key. It starts with <code>AIza</code>.</li>
+            <li>In Ritual, open <strong>Settings â†’ API keys</strong>, paste it into <strong>Gemini key</strong> and tap <strong>Save</strong>.</li>
+          </ol>
         </div>
+      </div>
+      <div class="note">Treat keys like passwords. Donâ€™t share them or post them online. If one leaks, delete it in the same console and create a new one. Both services have free tiers with daily limits, which is plenty for one person.</div>
+    </div>
+  </section>
 
+  <section id="install">
+    <div class="wrap">
+      <h2>Install and first run</h2>
+      <p class="intro">Ritual installs directly, not from the Play Store.</p>
+      <div class="key">
+        <ol>
+          <li>Tap <strong>Download APK</strong> above and open the file when it finishes.</li>
+          <li>If Android blocks it, allow <strong>Install unknown apps</strong> for your browser, then go back and tap <strong>Install</strong>.</li>
+          <li>Open Ritual and add your Groq and Gemini keys.</li>
+          <li>Grant the permissions it asks for. Each one is explained below, and you can skip any you donâ€™t need.</li>
+          <li>Set your wake time and routine, then turn off battery optimisation for Ritual so alarms fire on time.</li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- Under the Hood / Kotlin Source Explorer -->
-  <section id="architecture" class="py-20 px-4 sm:px-6 border-t border-white/5 bg-surface/40">
-    <div class="max-w-5xl mx-auto">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-indigo-400">Under The Hood</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pure Kotlin Project Blueprint</h2>
-        </div>
-        <span class="text-xs font-mono text-zinc-400 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">
-          10 Kotlin Modules &bull; 5 XML System Configs
-        </span>
-      </div>
-
-      <div class="glass-card rounded-3xl p-6 sm:p-8 font-mono text-xs sm:text-sm">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <p class="text-amber-400 font-semibold mb-3">app/src/main/java/com/kanishk/ritual/</p>
-            <ul class="space-y-2 text-zinc-300">
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>UI.kt</span><span class="text-zinc-500">Primary Interface (81.0 KB)</span></li>
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>Brief.kt</span><span class="text-zinc-500">Daily Brief Engine (37.5 KB)</span></li>
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>Auto.kt</span><span class="text-zinc-500">Automation Workflows (27.5 KB)</span></li>
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>Services.kt</span><span class="text-zinc-500">Background Services (25.1 KB)</span></li>
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>ExtraUI.kt</span><span class="text-zinc-500">Secondary Views (20.0 KB)</span></li>
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>Voice.kt</span><span class="text-zinc-500">Voice Assistant (10.4 KB)</span></li>
-              <li class="flex justify-between"><span>Data.kt / Logic.kt</span><span class="text-zinc-500">State &amp; Rules (15.2 KB)</span></li>
-            </ul>
-          </div>
-
-          <div>
-            <p class="text-indigo-400 font-semibold mb-3">app/src/main/res/xml &amp; layout/</p>
-            <ul class="space-y-2 text-zinc-300">
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>voice_interaction.xml</span><span class="text-zinc-500">Assistant Service Meta</span></li>
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>a11y_config.xml</span><span class="text-zinc-500">Accessibility Capabilities</span></li>
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>task_widget.xml</span><span class="text-zinc-500">AppWidget Provider</span></li>
-              <li class="flex justify-between border-b border-white/5 pb-1.5"><span>widget_tasks.xml</span><span class="text-zinc-500">Widget Pill Layout</span></li>
-              <li class="flex justify-between"><span>data_rules.xml</span><span class="text-zinc-500">Android 12+ Backup Rules</span></li>
-            </ul>
-          </div>
-        </div>
+  <section id="permissions" style="background:var(--night)">
+    <div class="wrap">
+      <h2>Permissions, and why</h2>
+      <p class="intro">Every permission powers one feature. Deny it and only that feature stops working.</p>
+      <div class="tbl">
+        <table class="perm">
+          <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Notifications</td><td>Showing reminders, alarms and the briefing.</td></tr>
+            <tr><td>Alarms and reminders</td><td>Waking you and firing reminders at the exact time.</td></tr>
+            <tr><td>Notification access</td><td>Catch Me Up reading out the notifications you missed.</td></tr>
+            <tr><td>Accessibility service</td><td>Running multi-step automations and the screenshot popup.</td></tr>
+            <tr><td>Default assistant</td><td>Hands-free voice commands.</td></tr>
+            <tr><td>Microphone</td><td>Hearing your voice commands and voice notes.</td></tr>
+            <tr><td>Location, including background</td><td>Weather in your briefing and place-based automations.</td></tr>
+            <tr><td>Do Not Disturb access</td><td>Silent mode at places and calls-only focus mode.</td></tr>
+            <tr><td>Calendar</td><td>Meetings and tests in your briefing.</td></tr>
+            <tr><td>Contacts</td><td>Birthday reminders and WhatsApp wishes.</td></tr>
+            <tr><td>Call log</td><td>Missed calls in Catch Me Up.</td></tr>
+            <tr><td>Photos and media</td><td>Reading screenshots you choose to turn into tasks.</td></tr>
+            <tr><td>Ignore battery optimisation</td><td>Keeping alarms and automations on schedule.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-white/5 py-10 px-4 sm:px-6 text-center sm:text-left">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <div class="flex items-center gap-2">
-        <span class="font-semibold text-zinc-300">Ritual</span>
-        <span>&bull;</span>
-        <span class="font-mono">com.kanishk.ritual</span>
-      </div>
-      <p>Built with Kotlin for Android. Ready for APK &amp; Promo Video deployment.</p>
+  <section id="privacy">
+    <div class="wrap policy">
+      <h2>Privacy policy</h2>
+      <p>Effective 11 December 2026. This policy covers the Ritual Android app (<code>com.kanishk.ritual</code>), built by Kanishk Tomar.</p>
+
+      <h3>The short version</h3>
+      <p>Ritual has no accounts, no ads, no analytics and no server of its own. Your data stays on your phone, except for the text or images sent to Groq or Gemini when you use their features.</p>
+
+      <h3>What stays on your device</h3>
+      <ul>
+        <li>Your routines, tasks, reminders, places and settings.</li>
+        <li>Your Groq and Gemini API keys.</li>
+        <li>Notification, call log, calendar and contact data that Ritual reads to build your briefing.</li>
+      </ul>
+
+      <h3>What is sent to AI services</h3>
+      <p>When you use a briefing, Catch Me Up or a voice command, the text needed for that request is sent to <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">Groq</a>. When you turn a screenshot into a task, that image is sent to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gemini</a>. Requests go straight from your phone using your own key, and each providerâ€™s policy applies. On Geminiâ€™s free tier, Google may use requests to improve its products, so avoid sending screenshots with sensitive details.</p>
+
+      <h3>Location</h3>
+      <p>Location is used on your phone for weather and place-based automations. It is never stored off your device or shared, except as a city name included in a briefing request.</p>
+
+      <h3>What we never do</h3>
+      <ul>
+        <li>Sell, rent or share your data.</li>
+        <li>Collect usage analytics or crash reports.</li>
+        <li>Show ads or include advertising SDKs.</li>
+      </ul>
+
+      <h3>Backups</h3>
+      <p>If Android backup is on, your Ritual settings may be included in your Google account backup, under Googleâ€™s terms.</p>
+
+      <h3>Deleting your data</h3>
+      <p>Clear Ritualâ€™s storage in Android Settings or uninstall the app to remove everything it holds. Revoke your keys in the Groq and Google consoles to stop all access.</p>
+
+      <h3>Children</h3>
+      <p>Ritual is not directed at children under 13.</p>
+
+      <h3>Changes and contact</h3>
+      <p>Updates to this policy will be posted on this page with a new date. Questions go to <a href="https://github.com/Kanishk442/Ritual/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
     </div>
-  </footer>
+  </section>
+</main>
 
-  <script>
-    // Toast helper (replaces alert())
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = message;
-      toast.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-4', 'opacity-0');
-      });
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('translate-y-4', 'opacity-0');
-        setTimeout(() => toast.classList.add('hidden'), 300);
-      }, 4200);
-    }
-
-    // Intercept placeholder APK click until developer replaces href="#replace-with-apk-url"
-    function handleApkPlaceholderClick(e) {
-      const href = e.currentTarget.getAttribute('href');
-      if (!href || href === '#replace-with-apk-url') {
-        e.preventDefault();
-        showToast('APK Placeholder: Update #apk-download-btn href with your hosted .apk file URL.');
-      }
-    }
-
-    // Interactive Phone Preview Tab Switcher
-    function switchSimTab(tabName) {
-      document.querySelectorAll('.sim-screen').forEach(el => el.classList.add('hidden'));
-      document.getElementById('sim-screen-' + tabName).classList.remove('hidden');
-
-      document.querySelectorAll('.sim-tab-btn').forEach(btn => {
-        btn.classList.remove('border-amber-500/40', 'bg-amber-500/10');
-        btn.classList.add('border-white/10', 'bg-surface/60');
-      });
-
-      const activeBtn = document.getElementById('tab-btn-' + tabName);
-      if (activeBtn) {
-        activeBtn.classList.remove('border-white/10', 'bg-surface/60');
-        activeBtn.classList.add('border-amber-500/40', 'bg-amber-500/10');
-      }
-    }
-
-    // Interactive Widget Pill Task Toggle
-    function toggleWidgetTask(buttonEl) {
-      const label = buttonEl.querySelector('span:first-child');
-      const badge = buttonEl.querySelector('span:last-child');
-      const isDone = label.classList.contains('line-through');
-
-      if (isDone) {
-        label.classList.remove('line-through', 'text-zinc-400');
-        label.classList.add('text-zinc-100');
-        buttonEl.classList.remove('bg-white/5');
-        buttonEl.classList.add('bg-surfaceLight');
-        badge.className = 'w-4 h-4 rounded-full border border-zinc-500';
-        badge.innerHTML = '';
-      } else {
-        label.classList.add('line-through', 'text-zinc-400');
-        label.classList.remove('text-zinc-100');
-        buttonEl.classList.add('bg-white/5');
-        buttonEl.classList.remove('bg-surfaceLight');
-        badge.className = 'w-4 h-4 rounded-full bg-amber-500 text-zinc-950 flex items-center justify-center text-[10px] font-bold';
-        badge.innerHTML = '&#10003;';
-      }
-
-      const total = document.querySelectorAll('.widget-pill').length;
-      const completed = document.querySelectorAll('.widget-pill .line-through').length;
-      document.getElementById('widget-counter').textContent = `${completed}/${total} Done`;
-    }
-  </script>
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:10px"><svg width="24" height="24"><use href="#logo"/></svg>Ritual, by <a href="https://github.com/Kanishk442" target="_blank" rel="noopener">Kanishk Tomar</a></span>
+    <span><a href="#privacy">Privacy</a> &nbsp; <a href="https://github.com/Kanishk442/Ritual" target="_blank" rel="noopener">Source</a></span>
+  </div>
+</footer>
 </body>
 </html>
+
