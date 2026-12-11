@@ -69,6 +69,17 @@ code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.08
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.talk{text-align:center;padding:70px 0 30px;background:radial-gradient(500px 420px at 50% 52%,rgba(120,110,220,.18),transparent 70%)}
+.orb{display:block;width:min(340px,82vw);aspect-ratio:1;margin:18px auto 10px;border:0;background:none;cursor:pointer;padding:0;border-radius:50%}
+.orb canvas{width:100%;height:100%;display:block}
+.state{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{font:600 15px Figtree,sans-serif;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ask{display:flex;gap:8px;max-width:520px;margin:18px auto 0}
+.ask input{flex:1;font:16px Figtree,sans-serif;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.ask button{font:600 15px Figtree,sans-serif;padding:0 18px;border-radius:14px;border:0;background:var(--ink);color:var(--night);cursor:pointer}
+.caption{min-height:4em;max-width:52ch;margin:22px auto 0;font-size:20px;color:var(--mute)}
+.caption b{color:var(--ink);font-weight:500}
 </style>
 </head>
 <body>
@@ -93,6 +104,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><svg width="32" height="32"><use href="#logo"/></svg>Ritual</a>
+    <a class="l" href="#talk">Talk</a>
     <a class="l" href="#features">Features</a>
     <a class="l" href="#setup">Setup</a>
     <a class="l" href="#permissions">Permissions</a>
@@ -107,7 +119,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <h1>Your morning, spoken.</h1>
     <p class="lead">Ritual wakes you with a short spoken briefing, reads out what you missed, and handles the small phone chores of your day on its own.</p>
     <div class="cta" id="download">
-      <a class="btn p" href="https://github.com/Kanishk442/Ritual/releases/latest/download/Ritual.apk">Download APK</a>
+      <a class="btn p" href="Ritual.apk">Download APK</a>
       <a class="btn s" href="#setup">Set up in 5 minutes</a>
     </div>
     <small>Android 8.0 or later. Free, no ads, no account.</small>
@@ -116,6 +128,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 </header>
 
 <main>
+  <section class="talk" id="talk">
+    <div class="wrap">
+      <h2 style="font-size:clamp(32px,5vw,48px)">Talk to Ritual</h2>
+      <p class="state" id="state">Tap the orb to talk</p>
+      <button class="orb" id="orb" aria-label="Talk to Ritual"><canvas id="orbc"></canvas></button>
+      <p class="caption" id="cap" aria-live="polite">Good evening. I’m Ritual. Ask me anything about your day, or about me.</p>
+      <div class="chips">
+        <button class="chip" data-q="Give me a short sample morning briefing.">Morning briefing</button>
+        <button class="chip" data-q="What can you do for me?">What can you do?</button>
+        <button class="chip" data-q="Is my data private with you?">Privacy</button>
+      </div>
+      <div class="ask"><input id="q" placeholder="Or type a question…" aria-label="Type a question" maxlength="300"><button id="send">Ask</button></div>
+    </div>
+  </section>
   <section style="padding-top:20px">
     <div class="wrap demo">
       <div>
@@ -271,5 +297,53 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <span><a href="#privacy">Privacy</a> &nbsp; <a href="https://github.com/Kanishk442/Ritual" target="_blank" rel="noopener">Source</a></span>
   </div>
 </footer>
+<script>
+(function(){
+  const cv=document.getElementById('orbc'),ctx=cv.getContext('2d'),orb=document.getElementById('orb'),cap=document.getElementById('cap'),st=document.getElementById('state'),q=document.getElementById('q');
+  let W=0,mode='idle',level=0,mix=0,rot=0,hist=[],voice=null;
+  function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);}
+  size();addEventListener('resize',size);
+  const N=300,P=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;P.push([Math.cos(a)*r,y,Math.sin(a)*r,Math.random()*6.28,Math.random()<.25?2.6:1.4]);}
+  function proj(x,y,z){const c=Math.cos(rot),s=Math.sin(rot);let X=x*c+z*s,Z=-x*s+z*c;const t=.32,ct=Math.cos(t),stt=Math.sin(t);let Y=y*ct-Z*stt;Z=y*stt+Z*ct;const k=3/(3+Z),R=W*.4;return[W/2+X*R*k,W/2+Y*R*k,Z];}
+  function col(a){const c0=[143,162,255],c1=[178,110,255];return`rgba(${c0.map((v,i)=>Math.round(v+(c1[i]-v)*mix)).join(',')},${a})`;}
+  function frame(t){t/=1000;
+    const target=mode==='speaking'?.55+.45*Math.abs(Math.sin(t*9)*Math.sin(t*3.7)):mode==='listening'?.35+.2*Math.sin(t*4):mode==='thinking'?.2:0;
+    level+=(target-level)*.15;mix+=((mode==='idle'?0:1)-mix)*.06;rot+=.003+level*.02;
+    ctx.clearRect(0,0,W,W);
+    const g=ctx.createRadialGradient(W/2,W/2,0,W/2,W/2,W*.2);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.25,col(.5));g.addColorStop(1,col(0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(W/2,W/2,W*(.2+level*.05),0,7);ctx.fill();
+    ctx.lineWidth=1;ctx.strokeStyle=col(.28);
+    for(let k=-3;k<=3;k++){const la=k*.4;ctx.beginPath();for(let j=0;j<=48;j++){const lo=j/48*6.2832,[a,b]=proj(Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo));j?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();}
+    for(let m=0;m<4;m++){const lo=m/4*Math.PI;ctx.beginPath();for(let j=0;j<=48;j++){const la=j/48*6.2832,[a,b]=proj(Math.cos(la)*Math.cos(lo),Math.sin(la),Math.cos(la)*Math.sin(lo));j?ctx.lineTo(a,b):ctx.moveTo(a,b);}ctx.stroke();}
+    for(const p of P){const d=1+level*.16*Math.sin(t*6+p[3]),[a,b,z]=proj(p[0]*d,p[1]*d,p[2]*d);ctx.fillStyle=col(.45+.55*(1-(z+1)/2));ctx.beginPath();ctx.arc(a,b,p[4]*(1.15-z*.35),0,7);ctx.fill();}
+    requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+  const synth=window.speechSynthesis;
+  function pick(){if(!synth)return;const v=synth.getVoices().filter(x=>/^en/i.test(x.lang));voice=v.find(x=>/male|david|rishi|daniel|guy/i.test(x.name)&&!/female/i.test(x.name))||v.find(x=>/en-IN/i.test(x.lang))||v[0]||null;}
+  if(synth){pick();synth.onvoiceschanged=pick;}
+  function set(m,label){mode=m;st.textContent=label;}
+  function say(text){
+    const w=text.split(' ');cap.innerHTML=w.join(' ');set('speaking','Speaking');
+    if(!synth){setTimeout(()=>set('idle','Tap the orb to talk'),w.length*280);return;}
+    synth.cancel();const u=new SpeechSynthesisUtterance(text);if(voice)u.voice=voice;u.pitch=.85;u.rate=1;let n=0;
+    u.onboundary=e=>{if(e.name&&e.name!=='word')return;n++;cap.innerHTML='<b>'+w.slice(0,n).join(' ')+'</b> '+w.slice(n).join(' ');level=1;};
+    u.onend=u.onerror=()=>{cap.innerHTML='<b>'+text+'</b>';set('idle','Tap the orb to talk');};
+    synth.speak(u);}
+  async function ask(text){
+    if(!text.trim())return;set('thinking','Thinking');cap.textContent='“'+text+'”';
+    hist.push({role:'user',content:text});hist=hist.slice(-6);
+    try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist})});
+      const d=await r.json();if(!r.ok)throw new Error(d.error||'Error');hist.push({role:'assistant',content:d.reply});say(d.reply);}
+    catch(e){set('idle','Tap the orb to talk');cap.textContent='I couldn’t reach my brain just now. Try again in a moment.';}}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  orb.addEventListener('click',()=>{
+    if(mode==='speaking'){synth&&synth.cancel();set('idle','Tap the orb to talk');return;}
+    if(!SR){q.focus();cap.textContent='Voice input isn’t supported in this browser. Type your question below.';return;}
+    const r=new SR();r.lang='en-IN';r.interimResults=false;set('listening','Listening');
+    r.onresult=e=>ask(e.results[0][0].transcript);r.onerror=()=>set('idle','Tap the orb to talk');r.onend=()=>{if(mode==='listening')set('idle','Tap the orb to talk');};r.start();});
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>ask(c.dataset.q)));
+  document.getElementById('send').addEventListener('click',()=>{ask(q.value);q.value='';});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){ask(q.value);q.value='';}});
+})();
+</script>
 </body>
 </html>
