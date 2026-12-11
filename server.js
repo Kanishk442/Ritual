@@ -1,6 +1,6 @@
 // Serves the Ritual site and proxies the orb to Groq. The key lives only in Render's env vars.
 const http=require('http'),fs=require('fs'),path=require('path');
-const KEY=process.env.GROQ_API_KEY,MODEL=process.env.GROQ_MODEL||'llama-3.1-8b-instant',ROOT=__dirname;
+const KEY=process.env.GROQ_API_KEY,MODEL=process.env.GROQ_MODEL||'openai/gpt-oss-20b',ROOT=__dirname;
 const TYPES={'.html':'text/html; charset=utf-8','.mp4':'video/mp4','.apk':'application/vnd.android.package-archive','.png':'image/png','.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css'};
 const SYSTEM="You are Ritual, a calm, warm Android routine assistant made by Kanishk Tomar, talking to a visitor on your website. Speak in 1-3 short sentences, no lists, no emojis, no markdown. You can do: spoken morning briefings (weather, meetings, tasks), Catch Me Up (reads missed notifications, emails, calls), routines and checklists, place-based automation (silent mode, Wi-Fi), screenshot-to-task, focus mode, bill and birthday reminders, medicine and goal reminders, voice commands. Data stays on the phone; only the text needed for AI requests goes to Groq or Gemini using the user's own keys. The app is a free APK, no ads, no account. If asked for a sample briefing, invent a pleasant one. Politely steer off-topic requests back to Ritual.";
 const hits=new Map();
@@ -14,9 +14,9 @@ http.createServer((req,res)=>{
     let body='';req.on('data',c=>{body+=c;if(body.length>8000)req.destroy();});
     req.on('end',async()=>{try{
       const msgs=(JSON.parse(body).messages||[]).slice(-6).filter(m=>['user','assistant'].includes(m.role)).map(m=>({role:m.role,content:String(m.content).slice(0,500)}));
-      const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:160,temperature:.7,messages:[{role:'system',content:SYSTEM},...msgs]})});
+      const r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:600,temperature:.7,reasoning_effort:'low',include_reasoning:false,messages:[{role:'system',content:SYSTEM},...msgs]})});
       const d=await r.json();if(!r.ok)return json(res,502,{error:d.error?.message||'Groq error'});
-      json(res,200,{reply:d.choices[0].message.content.trim()});
+      const reply=(d.choices[0].message.content||'').trim();if(!reply)return json(res,502,{error:'Empty reply'});json(res,200,{reply});
     }catch(e){json(res,500,{error:'Bad request'});}});
     return;}
   let p=decodeURIComponent(req.url.split('?')[0]);if(p==='/')p='/index.html';
