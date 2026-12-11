@@ -1,332 +1,275 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kanishk Tomar | AI/ML and Full-Stack Engineer</title>
-<meta name="description" content="AI/ML and full-stack engineer building AESA radar beamforming models and real-time web platforms. B.Tech CSE, VIT Bhopal. Intern at DRDO DEAL.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritual · Your morning, spoken</title>
+<meta name="description" content="Ritual is an Android routine assistant: spoken morning briefings, Catch Me Up, location automation and screenshot-to-task. No ads, no accounts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23E68E6C'/%3E%3Cstop offset='.5' stop-color='%23A94F86'/%3E%3Cstop offset='1' stop-color='%23573771'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23g)'/%3E%3Cpath d='M28 58a22 22 0 0 1 44 0z' fill='%23fff'/%3E%3Crect x='14' y='62' width='72' height='4' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060A14;--ink:#E8EEF9;--steel:#8FA0BA;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.04);--c1:#38BDF8;--c2:#6366F1;--c3:#C084FC;--amber:#F5B042;--grad:linear-gradient(120deg,#38BDF8,#6366F1,#C084FC,#38BDF8)}
-*{box-sizing:border-box;margin:0;padding:0}
+:root{--dawn:#E68E6C;--rose:#A94F86;--plum:#573771;--night:#1C1426;--deep:#130D1B;--ink:#F6EEF2;--mute:#BFAFC4;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.05)}
+*{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:hidden}
-a{color:var(--c1);text-decoration:none}
-a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;letter-spacing:-.01em;line-height:1.15}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px;position:relative}
-.gt{background:var(--grad);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
-@keyframes flow{to{background-position:300% 0}}
-/* live background */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
-.bg i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
-.bg i:nth-child(1){background:#2563EB;top:-20vmax;left:-15vmax}
-.bg i:nth-child(2){background:#7C3AED;right:-20vmax;top:25vh;animation-duration:28s;animation-delay:-8s}
-.bg i:nth-child(3){background:#06B6D4;bottom:-25vmax;left:20vw;animation-duration:34s;animation-delay:-14s;opacity:.2}
-@keyframes drift{to{transform:translate(12vmax,8vmax) scale(1.15)}}
-.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);animation:grid 12s linear infinite}
-@keyframes grid{to{background-position:0 56px,56px 0}}
-#bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);background-size:300% 100%;animation:flow 6s linear infinite;transform-origin:0 50%;transform:scaleX(0);z-index:20}
-header{position:sticky;top:0;z-index:10;background:rgba(6,10,20,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-.logo{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:700;font-size:18px;color:var(--ink)}
-nav{display:flex;gap:22px;font-size:14px}
-nav a{color:var(--steel);transition:color .2s}
-nav a:hover,nav a.on{color:var(--ink);text-decoration:none}
-.hero{padding:76px 0 72px;position:relative}
-#net{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.hero .wrap{z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(44px,7vw,78px);font-weight:700}
-.role{font-family:"IBM Plex Mono",monospace;font-size:19px;color:var(--c1);margin:14px 0 18px;min-height:30px}
-.role::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--c1);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{max-width:50ch;color:#B7C4D8;font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:500;font-size:15px;border:1px solid var(--line);color:var(--ink);transition:transform .2s,box-shadow .2s}
-button.btn{background:transparent;font:inherit;font-size:14px;padding:6px 14px;cursor:pointer}
-.btn.main{border:0;background:var(--grad);background-size:300% 100%;animation:flow 8s linear infinite;color:#fff}
-.btn:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 28px rgba(99,102,241,.45)}
-.meta{margin-top:22px;font-size:14px;color:var(--steel);display:flex;flex-wrap:wrap;gap:6px 20px}
-.scope{opacity:.85;background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 0 60px rgba(56,189,248,.12)}
-.scope svg{width:100%;height:auto;display:block}
-.readout{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--steel);margin-top:8px}
-.readout b{color:var(--ink);font-weight:500}
-/* marquee */
-.mq{border-block:1px solid var(--line);overflow:hidden;padding:14px 0;background:var(--glass);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mq div{display:flex;gap:12px;width:max-content;animation:mq 34s linear infinite}
-.mq:hover div{animation-play-state:paused}
-.mq span{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--steel);padding:5px 14px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
-@keyframes mq{to{transform:translateX(-50%)}}
-section{padding:72px 0}
-section h2{font-size:34px;font-weight:700;margin-bottom:30px;display:inline-block}
-section h2::after{content:"";display:block;height:3px;width:44px;margin-top:8px;border-radius:2px;background:var(--grad);background-size:300% 100%;animation:flow 6s linear infinite;transition:width .8s .2s}
-.in h2::after,h2.in::after{width:100%}
-.item{display:grid;grid-template-columns:190px 1fr;gap:12px 32px;padding:26px 0;border-top:1px solid var(--line)}
-.item:first-of-type{border-top:0;padding-top:0}
-.when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--steel);padding-top:4px}
-.item h3{font-size:23px;font-weight:600}
-.org{color:var(--steel);font-size:15px;margin:2px 0 12px}
-ul{padding-left:18px;max-width:72ch}
-li{margin-bottom:6px;color:#C3CFE0}
-li::marker{color:var(--c1)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;list-style:none;padding:0}
-.tags li{margin:0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.22);color:#9ADCFB;padding:3px 9px;border-radius:5px}
-.links{display:flex;gap:18px;margin:2px 0 12px;font-size:14.5px;font-weight:500}
-.card{position:relative;border-radius:16px;padding:1px;background:var(--line);margin-bottom:22px}
-.card::before{content:"";position:absolute;inset:0;border-radius:16px;background:var(--grad);background-size:300% 100%;animation:flow 6s linear infinite;opacity:0;transition:opacity .3s}
-.card:hover::before{opacity:1}
-.card .item{position:relative;background:#0A101F;border-radius:15px;padding:28px;border:0;margin:0}
-.card .item:first-of-type{padding-top:28px}
-.viz{position:relative;border-radius:15px 15px 0 0;overflow:hidden;background:#080D1B;border-bottom:1px solid var(--line)}
-.viz svg{display:block;width:100%;height:auto}
-.viz text{font-family:"IBM Plex Mono",monospace;font-size:13px}
-.viz+.item{border-radius:0 0 15px 15px}
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
-.skills div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
-.skills dt{font-weight:600}
-.skills dd{color:#C3CFE0}
-.edu{display:grid;gap:14px}
-.edu>div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:20px 22px;background:var(--glass);border:1px solid var(--line);border-radius:14px}
-.edu h3{font-size:20px;font-weight:600}
-.edu .sc{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:22px;white-space:nowrap}
-.edu p{color:#C3CFE0;font-size:15px}
-.edu span{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--steel);text-align:right}
-table{width:100%;border-collapse:collapse;background:var(--glass);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px}
-th{background:rgba(99,102,241,.14);font-weight:600}
-tr:last-child td{border-bottom:0}
-.cert{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 48px;list-style:none;padding:0;max-width:none}
-.cert li{padding:12px 0;border-top:1px solid var(--line);margin:0}
-.cert span{display:block;color:var(--steel);font-size:14px}
-.contact p{max-width:52ch;color:#B7C4D8;margin-bottom:20px}
-.contact .meta{font-size:15px}
-footer{padding:28px 0;font-size:13.5px;color:var(--steel);border-top:1px solid var(--line)}
-/* scroll reveal */
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-.js .rl{opacity:0;transform:translateX(-28px)}
-.js .rl.in{opacity:1;transform:none}
-@media(max-width:820px){
-.hero .wrap{grid-template-columns:1fr;gap:36px}
-.item{grid-template-columns:1fr}
-.skills,.cert{grid-template-columns:1fr}
-nav{gap:14px;font-size:13px}
-.logo{display:none}
-header .wrap{justify-content:center}
-}
-@media(max-width:480px){.skills div{grid-template-columns:1fr;gap:2px}.hero{padding-top:44px}.card .item{padding:20px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .rl{opacity:1;transform:none}}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--deep);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:#F3B59B}
+a:focus-visible,button:focus-visible{outline:2px solid var(--dawn);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:rgba(19,13,27,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-family:"Bricolage Grotesque";font-size:20px;margin-right:auto}
+nav a.l{color:var(--mute);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--ink)}
+@media(max-width:700px){nav a.l{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.p{background:var(--ink);color:var(--night)}
+.btn.s{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.4)}
+.hero{background:linear-gradient(180deg,#3a2140 0%,#6b3a6e 38%,#c26a73 72%,#E68E6C 100%)}
+.hero .wrap{padding:84px 22px 0;text-align:center}
+.hero h1{font-size:clamp(44px,8vw,88px);font-weight:800;max-width:12ch;margin:22px auto 18px}
+.hero p.lead{font-size:clamp(18px,2.2vw,21px);max-width:54ch;margin:0 auto 30px;color:#fbe9ef}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero small{display:block;margin-top:14px;color:#fde3d8;font-size:14px}
+.horizon{height:120px;margin-top:70px;background:linear-gradient(180deg,rgba(19,13,27,0),var(--deep))}
+section{padding:90px 0}
+section>.wrap>h2{font-size:clamp(32px,5vw,48px);margin-bottom:14px}
+section>.wrap>p.intro{color:var(--mute);max-width:60ch;margin-bottom:40px}
+.demo{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.demo h2{font-size:clamp(32px,5vw,48px);margin-bottom:14px}
+.demo p{color:var(--mute);max-width:44ch;margin-bottom:12px}
+.video{width:min(340px,100%);aspect-ratio:9/16;max-height:78vh;border-radius:36px;overflow:hidden;border:6px solid #2a2033;background:#000;box-shadow:0 30px 80px -20px rgba(169,79,134,.45)}
+.video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+@media(max-width:820px){.demo{grid-template-columns:1fr;text-align:center;gap:32px}.demo p{margin-left:auto;margin-right:auto}.video{margin:0 auto}}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.feat div{background:var(--deep);padding:28px}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+.feat h3{font-size:21px;margin-bottom:8px}
+.feat p{color:var(--mute);font-size:16px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.key{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.key h3{font-size:26px;margin-bottom:6px}
+.key .use{color:var(--mute);margin-bottom:20px;font-size:16px}
+.key ol{padding-left:22px}
+.key li{margin-bottom:10px}
+.key li::marker{color:var(--dawn);font-weight:700}
+code{font-family:ui-monospace,Consolas,monospace;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;font-size:.9em}
+.note{margin-top:26px;padding:18px 22px;border-left:3px solid var(--dawn);background:var(--card);border-radius:0 14px 14px 0;color:var(--mute);font-size:16px}
+.perm{width:100%;border-collapse:collapse}
+.perm th,.perm td{text-align:left;padding:15px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:16px}
+.perm th{color:var(--mute);font-weight:500}
+.perm td:first-child{font-weight:600}
+.perm td:last-child{color:var(--mute)}
+.tbl{overflow-x:auto}
+.policy{max-width:70ch}
+.policy h3{font-size:22px;margin:34px 0 10px}
+.policy p,.policy li{color:var(--mute)}
+.policy ul{padding-left:22px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="bar"></div>
-<header><div class="wrap">
-<a class="logo" href="#top">Kanishk Tomar</a>
-<nav aria-label="Primary"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-</div></header>
 
-<main id="top">
-<div class="hero">
-<canvas id="net" aria-hidden="true"></canvas>
-<div class="wrap">
-<div>
-<h1 class="gt">Kanishk Tomar</h1>
-<p class="role" aria-label="AI/ML engineer and full-stack engineer"><span id="typed"></span></p>
-<p class="lead">Iâ€™m a software engineer who builds across AI/ML and full-stack. I train deep learning models for AESA radar beamforming at DRDO, and I ship real-time web platforms like CrashAlert and BloodConnect, from APIs and databases to live deployment.</p>
-<div class="cta"><a class="btn main" href="#projects">View projects</a><a class="btn" href="#contact">Get in touch</a></div>
-<div class="meta"><a target="_blank" rel="noopener noreferrer" href="https://github.com/Kanishk442">GitHub</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/kanishk-tomar-8602b728a/">LinkedIn</a></div>
-</div>
-<div class="scope" aria-hidden="true">
-<svg id="pat" viewBox="-110 -112 220 124">
-<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#C084FC"/></linearGradient>
-<linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38BDF8" stop-opacity="0"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
-<g fill="none" stroke="rgba(255,255,255,.12)" stroke-width=".6">
-<path d="M-100 0A100 100 0 0 1 100 0"/><path d="M-66 0A66 66 0 0 1 66 0"/><path d="M-33 0A33 33 0 0 1 33 0"/>
-<path d="M-100 0H100M0 0V-100M0 0L-70.7 -70.7M0 0L70.7 -70.7"/>
-</g>
-<path id="lobe" fill="rgba(56,189,248,.18)" stroke="url(#g)" stroke-width="1.5" stroke-linejoin="round"/>
-<line id="aim" x1="0" y1="0" x2="0" y2="-100" stroke="#F5B042" stroke-width="1.1" stroke-dasharray="3 3"/>
-<g id="els" fill="#E8EEF9"></g>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E68E6C"/><stop offset=".5" stop-color="#A94F86"/><stop offset="1" stop-color="#573771"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="url(#rg)"/>
+      <g stroke="#fff" stroke-width="3.6" stroke-linecap="round">
+        <line x1="50" y1="20" x2="50" y2="29"/><line x1="25" y1="33" x2="31" y2="39"/><line x1="75" y1="33" x2="69" y2="39"/>
+      </g>
+      <path d="M28 59a22 22 0 0 1 44 0z" fill="#fff"/>
+      <rect x="14" y="62" width="72" height="3.6" rx="1.8" fill="#fff"/>
+      <rect x="28" y="72" width="44" height="3.2" rx="1.6" fill="#fff" opacity=".55"/>
+    </symbol>
+  </defs>
 </svg>
-<div class="readout"><span>Beamforming model</span><span><b id="ang">0Â°</b></span></div>
-</div>
-</div></div>
 
-<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg width="32" height="32"><use href="#logo"/></svg>Ritual</a>
+    <a class="l" href="#features">Features</a>
+    <a class="l" href="#setup">Setup</a>
+    <a class="l" href="#permissions">Permissions</a>
+    <a class="l" href="#privacy">Privacy</a>
+    <a class="btn p" href="#download" style="padding:9px 18px;font-size:15px">Download</a>
+  </div>
+</nav>
 
-<section id="experience"><div class="wrap">
-<h2 class="rv">Experience</h2>
-<div class="item rv">
-<div class="when">May 2026 â€“ Jun 2026</div>
-<div><h3>Software Development Intern</h3>
-<p class="org">DRDO, Defence Electronics Applications Laboratory (DEAL), Dehradun</p>
-<ul>
-<li>Engineered an AI-based digital beamforming pipeline for Active Electronically Scanned Array (AESA) radar systems using deep learning.</li>
-<li>Generated and preprocessed phased-array antenna datasets to train FCNN-based beamforming prediction models.</li>
-<li>Implemented, tested, and evaluated deep learning models for beamforming prediction, iterating on architecture based on validation results.</li>
-<li>Validated model outputs and documented experimental findings, collaborating closely with DRDO researchers.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>TensorFlow</li><li>PyTorch</li><li>FCNN</li><li>NumPy</li><li>Deep Learning</li></ul></div>
-</div>
-<div class="item rv">
-<div class="when">May 2025 â€“ Jun 2025</div>
-<div><h3>Summer Trainee, Software Defined Radio Group</h3>
-<p class="org">DRDO, Defence Electronics Applications Laboratory (DEAL), Dehradun</p>
-<ul>
-<li>Built CamLockBlocker, a location-based camera restriction system for securing sensitive zones.</li>
-<li>Implemented secure, location-aware software restrictions and ran functional system testing.</li>
-<li>Earned an â€œExcellentâ€ performance appraisal for the training program.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>Location-based APIs</li><li>System-level security</li></ul></div>
-</div>
-</div></section>
+<header class="hero" id="top">
+  <div class="wrap">
+    <svg width="112" height="112" role="img" aria-label="Ritual logo"><use href="#logo"/></svg>
+    <h1>Your morning, spoken.</h1>
+    <p class="lead">Ritual wakes you with a short spoken briefing, reads out what you missed, and handles the small phone chores of your day on its own.</p>
+    <div class="cta" id="download">
+      <a class="btn p" href="https://github.com/Kanishk442/Ritual/releases/latest/download/Ritual.apk">Download APK</a>
+      <a class="btn s" href="#setup">Set up in 5 minutes</a>
+    </div>
+    <small>Android 8.0 or later. Free, no ads, no account.</small>
+  </div>
+  <div class="horizon"></div>
+</header>
 
-<section id="projects"><div class="wrap">
-<h2 class="rv">Projects</h2>
-<div class="card rv"><div class="viz" aria-hidden="true"><svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice"><defs><pattern id="gp1" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,.06)"/></pattern></defs><rect width="600" height="150" fill="url(#gp1)"/><g stroke="#38BDF8" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 5"><line x1="300" y1="75" x2="120" y2="38"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.2s" repeatCount="indefinite"/></line><line x1="300" y1="75" x2="200" y2="112"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.2s" repeatCount="indefinite"/></line><line x1="300" y1="75" x2="430" y2="32"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.2s" repeatCount="indefinite"/></line><line x1="300" y1="75" x2="510" y2="96"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="1.2s" repeatCount="indefinite"/></line></g><circle cx="300" cy="75" r="4" fill="none" stroke="#F5B042" stroke-width="1.5"><animate attributeName="r" from="4" to="105" dur="3s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="3s" begin="0s" repeatCount="indefinite"/></circle><circle cx="300" cy="75" r="4" fill="none" stroke="#F5B042" stroke-width="1.5"><animate attributeName="r" from="4" to="105" dur="3s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="3s" begin="1s" repeatCount="indefinite"/></circle><circle cx="300" cy="75" r="4" fill="none" stroke="#F5B042" stroke-width="1.5"><animate attributeName="r" from="4" to="105" dur="3s" begin="2s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="3s" begin="2s" repeatCount="indefinite"/></circle><circle cx="250" cy="50" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="345" cy="115" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="0.5s" repeatCount="indefinite"/></circle><circle cx="370" cy="55" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="1s" repeatCount="indefinite"/></circle><circle cx="235" cy="102" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="1.5s" repeatCount="indefinite"/></circle><circle cx="300" cy="20" r="2.5" fill="#C084FC"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin="0.8s" repeatCount="indefinite"/></circle><circle cx="120" cy="38" r="5" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="5;17" dur="3s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3s" begin="0.6s" repeatCount="indefinite"/></circle><rect x="115" y="33" width="10" height="10" rx="2" fill="#38BDF8"/><path d="M120 35V41M117 38H123" stroke="#060A14" stroke-width="1.6"/><circle cx="200" cy="112" r="5" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="5;17" dur="3s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3s" begin="1.0s" repeatCount="indefinite"/></circle><rect x="195" y="107" width="10" height="10" rx="2" fill="#38BDF8"/><path d="M200 109V115M197 112H203" stroke="#060A14" stroke-width="1.6"/><circle cx="430" cy="32" r="5" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="5;17" dur="3s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3s" begin="1.4s" repeatCount="indefinite"/></circle><rect x="425" y="27" width="10" height="10" rx="2" fill="#38BDF8"/><path d="M430 29V35M427 32H433" stroke="#060A14" stroke-width="1.6"/><circle cx="510" cy="96" r="5" fill="none" stroke="#38BDF8" stroke-width="1.2"><animate attributeName="r" values="5;17" dur="3s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="3s" begin="1.8s" repeatCount="indefinite"/></circle><rect x="505" y="91" width="10" height="10" rx="2" fill="#38BDF8"/><path d="M510 93V99M507 96H513" stroke="#060A14" stroke-width="1.6"/><circle cx="300" cy="75" r="9" fill="#F5B042" fill-opacity=".25"/><circle cx="300" cy="75" r="5" fill="#F5B042"/><text x="18" y="26" fill="#F5B042">Crash detected</text><text x="582" y="140" text-anchor="end" fill="#9ADCFB">4 nearest hospitals alerted</text></svg></div>
-<div class="item">
-<div class="when">Oct 2026 â€“ Present</div>
-<div><h3>CrashAlert</h3>
-<p class="org">Real-time crash detection and emergency response platform</p>
-<div class="links"><a target="_blank" rel="noopener noreferrer" href="https://crashalert-4iui.onrender.com/app">Live demo</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Kanishk442/crashalert">GitHub</a></div>
-<ul>
-<li>Detects crashes from phone accelerometer data and instantly alerts nearby devices and the 4 nearest hospitals over Socket.IO and WebSockets.</li>
-<li>Hospital dispatch workflow: hospitals accept alerts, assign ambulances, and track each case from detection to arrival.</li>
-<li>Geolocation-based proximity matching that ranks the closest hospitals from live GPS coordinates.</li>
-<li>Admin and hospital dashboards with live event logs and an ambulance registry, backed by MongoDB and deployed on Render.</li>
-</ul>
-<ul class="tags"><li>JavaScript</li><li>Node.js</li><li>Socket.IO</li><li>WebSockets</li><li>React</li><li>MongoDB</li><li>Geolocation API</li><li>Render</li></ul></div>
-</div></div>
-<div class="card rv"><div class="viz" aria-hidden="true"><svg viewBox="0 0 600 150" preserveAspectRatio="xMidYMid slice"><defs><pattern id="gp2" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="rgba(255,255,255,.06)"/></pattern><linearGradient id="scn" x1="0" x2="1"><stop offset="0" stop-color="#FB7185" stop-opacity="0"/><stop offset="1" stop-color="#FB7185" stop-opacity=".4"/></linearGradient><path id="bt" d="M0 128H34L40 128L46 114L53 140L60 100L67 132L72 128H110" fill="none" stroke="#FB7185" stroke-width="1.6" stroke-linejoin="round"/></defs><rect width="600" height="150" fill="url(#gp2)"/><g><animateTransform attributeName="transform" type="translate" values="0 0;10 -8;0 0" dur="6s" repeatCount="indefinite"/><circle cx="90" cy="50" r="22" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="96" cy="46" r="8" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;12 -7;0 0" dur="7s" repeatCount="indefinite"/><circle cx="170" cy="100" r="16" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="174" cy="97" r="6" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;14 -6;0 0" dur="8s" repeatCount="indefinite"/><circle cx="260" cy="45" r="18" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="264" cy="41" r="7" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;16 -5;0 0" dur="9s" repeatCount="indefinite"/><circle cx="350" cy="95" r="24" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="356" cy="90" r="9" fill="rgba(192,132,252,.45)"/><rect x="318" y="63" width="64" height="64" rx="3" fill="none" stroke="#38BDF8" stroke-width="1.3" stroke-dasharray="5 3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.68;.92;1" dur="5s" repeatCount="indefinite"/></rect><text x="318" y="57" fill="#38BDF8" opacity="0">WBC 0.87<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.68;.92;1" dur="5s" repeatCount="indefinite"/></text></g><g><animateTransform attributeName="transform" type="translate" values="0 0;18 -4;0 0" dur="10s" repeatCount="indefinite"/><circle cx="450" cy="55" r="17" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="454" cy="52" r="6" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" values="0 0;20 -3;0 0" dur="11s" repeatCount="indefinite"/><circle cx="530" cy="100" r="20" fill="rgba(251,113,133,.22)" stroke="#FB7185" stroke-width="1.2"/><circle cx="535" cy="96" r="8" fill="rgba(192,132,252,.45)"/></g><g><animateTransform attributeName="transform" type="translate" from="-80 0" to="600 0" dur="5s" repeatCount="indefinite"/><rect width="80" height="150" fill="url(#scn)"/><line x1="80" x2="80" y1="0" y2="150" stroke="#FB7185" stroke-width="1.4"/></g><g><animateTransform attributeName="transform" type="translate" from="0 0" to="-110 0" dur="2.2s" repeatCount="indefinite"/><use href="#bt" x="0"/><use href="#bt" x="110"/><use href="#bt" x="220"/><use href="#bt" x="330"/><use href="#bt" x="440"/><use href="#bt" x="550"/><use href="#bt" x="660"/><use href="#bt" x="770"/></g><text x="18" y="26" fill="#FB7185">Scanning blood smear</text><text x="582" y="26" text-anchor="end" fill="#9ADCFB">Up to 87% accuracy</text></svg></div>
-<div class="item">
-<div class="when">Jan 2025 â€“ Apr 2025</div>
-<div><h3>BloodConnect</h3>
-<p class="org">AI-powered blood donation and disease detection platform</p>
-<div class="links"><a target="_blank" rel="noopener noreferrer" href="https://project-bloodconnect.onrender.com">Live demo</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/Kanishk442/Project-BloodConnect">GitHub</a></div>
-<ul>
-<li>Full-stack healthcare platform that combines AI disease detection with blood donor and hospital management.</li>
-<li>TensorFlow CNN models (MobileNetV2) for WBC classification and malaria, leukemia, and sickle cell detection, with up to 87% accuracy.</li>
-<li>Secure Flask REST APIs with JWT authentication, role-based access control, appointment scheduling, and real-time health alerts.</li>
-<li>MySQL-backed responsive dashboards for blood inventory and AI-generated diagnostic reports.</li>
-</ul>
-<ul class="tags"><li>Python</li><li>Flask</li><li>TensorFlow</li><li>CNN</li><li>MobileNetV2</li><li>MySQL</li><li>JavaScript</li></ul></div>
-</div></div>
-</div></section>
+<main>
+  <section style="padding-top:20px">
+    <div class="wrap demo">
+      <div>
+        <h2>See a morning with Ritual</h2>
+        <p>Ten seconds from alarm to a spoken briefing, with your day already sorted.</p>
+        <p>Your calendar, tasks and missed notifications, read out before you’re out of bed.</p>
+      </div>
+      <div class="video">
+        <video controls playsinline preload="metadata" src="gemini_generated_video_0e6885a2.mp4">Your browser can’t play this video.</video>
+      </div>
+    </div>
+  </section>
 
-<section id="skills"><div class="wrap">
-<h2 class="rv">Skills</h2>
-<dl class="skills">
-<div class="rv"><dt>Languages</dt><dd>C++, Python, Java, JavaScript</dd></div>
-<div class="rv" style="--d:.08s"><dt>AI/ML</dt><dd>TensorFlow, PyTorch, CNN, FCNN, Scikit-learn, Physics-Informed Neural Networks</dd></div>
-<div class="rv"><dt>Web</dt><dd>HTML, CSS, React, Node.js, Flask, REST APIs, WebSockets, Socket.IO</dd></div>
-<div class="rv" style="--d:.08s"><dt>Database</dt><dd>MySQL, MongoDB</dd></div>
-<div class="rv"><dt>Cloud and tools</dt><dd>AWS, Render, Git, GitHub</dd></div>
-<div class="rv" style="--d:.08s"><dt>Core CS</dt><dd>Data structures and algorithms, OOP, DBMS, operating systems, computer networks</dd></div>
-<div class="rv"><dt>Domain</dt><dd>Digital beamforming for AESA radar, real-time systems, machine learning, deep learning</dd></div>
-</dl>
-</div></section>
+  <section id="features">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="intro">Built for the first hour of your day and the small things that slip after it.</p>
+      <div class="feat">
+        <div><h3>Spoken morning briefing</h3><p>Your alarm ends with a calm voice reading the weather, meetings, tasks and anything due today.</p></div>
+        <div><h3>Catch Me Up</h3><p>Hear your important notifications, emails and missed calls as one tidy list, read aloud.</p></div>
+        <div><h3>Routines and checklists</h3><p>Make bed, shower, workout. Tick through your steps from a home-screen widget.</p></div>
+        <div><h3>Places that change your phone</h3><p>Go silent at college, switch Wi-Fi at home, get a sunscreen nudge when you head out.</p></div>
+        <div><h3>Screenshot to task</h3><p>Screenshot a ticket, bill or chat and Ritual turns it into a task or reminder.</p></div>
+        <div><h3>Focus mode</h3><p>Dock your phone in landscape while charging for a clock, tasks and a timer, with calls-only Do Not Disturb.</p></div>
+        <div><h3>Bills and birthdays</h3><p>Rent, recharge and bill reminders, plus birthday alerts with a ready WhatsApp wish.</p></div>
+        <div><h3>Voice assistant</h3><p>Set Ritual as your default assistant and run commands hands-free.</p></div>
+        <div><h3>Medicines and daily goals</h3><p>Gentle reminders for medicines and the goals you set for the day, so the small things don’t slip.</p></div>
+      </div>
+    </div>
+  </section>
 
-<section id="education"><div class="wrap">
-<h2 class="rv">Education</h2>
-<div class="edu">
-<div class="rv"><h3>B.Tech, Computer Science and Engineering</h3><b class="sc gt">8.61 CGPA</b><p>Vellore Institute of Technology, Bhopal</p><span>2023 â€“ Present</span></div>
-<div class="rv" style="--d:.08s"><h3>Class XII (CBSE)</h3><b class="sc gt">87%</b><p>Doon International School</p><span>2023</span></div>
-<div class="rv" style="--d:.16s"><h3>Class X (CBSE)</h3><b class="sc gt">93%</b><p>Doon International School</p><span>2021</span></div>
-</div>
-<h2 class="rv" style="margin-top:48px">Certifications</h2>
-<ul class="cert">
-<li class="rv">Machine Learning <span>NPTEL, Elite certificate</span></li>
-<li class="rv" style="--d:.08s">Marketing Analytics <span>NPTEL, 98%, top 5% of cohort</span></li>
-<li class="rv">Meta Full Stack Development <span>Coursera</span></li>
-<li class="rv" style="--d:.08s">Google IT Support Certificate <span>Coursera</span></li>
-</ul>
-</div></section>
+  <section id="setup" style="background:linear-gradient(180deg,var(--deep),var(--night))">
+    <div class="wrap">
+      <h2>Set up your AI keys</h2>
+      <p class="intro">Ritual uses two free AI services. You bring your own keys, so nothing runs through a server of ours. Each takes about two minutes.</p>
+      <div class="keys">
+        <div class="key">
+          <h3>Groq</h3>
+          <p class="use">Writes your briefings, summarises Catch Me Up and understands voice commands.</p>
+          <ol>
+            <li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a>.</li>
+            <li>Sign in with Google, GitHub or email.</li>
+            <li>Tap <strong>Create API Key</strong> and name it <code>Ritual</code>.</li>
+            <li>Copy the key. It starts with <code>gsk_</code> and is shown only once.</li>
+            <li>In Ritual, open <strong>Settings → API keys</strong>, paste it into <strong>Groq key</strong> and tap <strong>Save</strong>.</li>
+          </ol>
+        </div>
+        <div class="key">
+          <h3>Google Gemini</h3>
+          <p class="use">Reads your screenshots and turns them into tasks and reminders.</p>
+          <ol>
+            <li>Open <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">aistudio.google.com/app/apikey</a>.</li>
+            <li>Sign in with your Google account and accept the terms.</li>
+            <li>Tap <strong>Create API key</strong>. Pick an existing project or let it create one.</li>
+            <li>Copy the key. It starts with <code>AIza</code>.</li>
+            <li>In Ritual, open <strong>Settings → API keys</strong>, paste it into <strong>Gemini key</strong> and tap <strong>Save</strong>.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="note">Treat keys like passwords. Don’t share them or post them online. If one leaks, delete it in the same console and create a new one. Both services have free tiers with daily limits, which is plenty for one person.</div>
+    </div>
+  </section>
 
-<section id="contact" class="contact"><div class="wrap">
-<h2 class="rv">Contact</h2>
-<p class="rv">Open to AI/ML, radar signal processing, and full-stack engineering roles across India.</p>
-<div class="meta rv">
-<a href="mailto:kanishktomar17@gmail.com">kanishktomar17@gmail.com</a>
-<button class="btn cp" id="cp" type="button">Copy email</button>
-<a href="tel:+918859705204">+91 88597 05204</a>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/Kanishk442">github.com/Kanishk442</a>
-<a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/kanishk-tomar-8602b728a/">LinkedIn</a>
-</div>
-</div></section>
+  <section id="install">
+    <div class="wrap">
+      <h2>Install and first run</h2>
+      <p class="intro">Ritual installs directly, not from the Play Store.</p>
+      <div class="key">
+        <ol>
+          <li>Tap <strong>Download APK</strong> above and open the file when it finishes.</li>
+          <li>If Android blocks it, allow <strong>Install unknown apps</strong> for your browser, then go back and tap <strong>Install</strong>.</li>
+          <li>Open Ritual and add your Groq and Gemini keys.</li>
+          <li>Grant the permissions it asks for. Each one is explained below, and you can skip any you don’t need.</li>
+          <li>Set your wake time and routine, then turn off battery optimisation for Ritual so alarms fire on time.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="permissions" style="background:var(--night)">
+    <div class="wrap">
+      <h2>Permissions, and why</h2>
+      <p class="intro">Every permission powers one feature. Deny it and only that feature stops working.</p>
+      <div class="tbl">
+        <table class="perm">
+          <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Notifications</td><td>Showing reminders, alarms and the briefing.</td></tr>
+            <tr><td>Alarms and reminders</td><td>Waking you and firing reminders at the exact time.</td></tr>
+            <tr><td>Notification access</td><td>Catch Me Up reading out the notifications you missed.</td></tr>
+            <tr><td>Accessibility service</td><td>Running multi-step automations and the screenshot popup.</td></tr>
+            <tr><td>Default assistant</td><td>Hands-free voice commands.</td></tr>
+            <tr><td>Microphone</td><td>Hearing your voice commands and voice notes.</td></tr>
+            <tr><td>Location, including background</td><td>Weather in your briefing and place-based automations.</td></tr>
+            <tr><td>Do Not Disturb access</td><td>Silent mode at places and calls-only focus mode.</td></tr>
+            <tr><td>Calendar</td><td>Meetings and tests in your briefing.</td></tr>
+            <tr><td>Contacts</td><td>Birthday reminders and WhatsApp wishes.</td></tr>
+            <tr><td>Call log</td><td>Missed calls in Catch Me Up.</td></tr>
+            <tr><td>Photos and media</td><td>Reading screenshots you choose to turn into tasks.</td></tr>
+            <tr><td>Ignore battery optimisation</td><td>Keeping alarms and automations on schedule.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap policy">
+      <h2>Privacy policy</h2>
+      <p>Effective 11 December 2026. This policy covers the Ritual Android app (<code>com.kanishk.ritual</code>), built by Kanishk Tomar.</p>
+
+      <h3>The short version</h3>
+      <p>Ritual has no accounts, no ads, no analytics and no server of its own. Your data stays on your phone, except for the text or images sent to Groq or Gemini when you use their features.</p>
+
+      <h3>What stays on your device</h3>
+      <ul>
+        <li>Your routines, tasks, reminders, places and settings.</li>
+        <li>Your Groq and Gemini API keys.</li>
+        <li>Notification, call log, calendar and contact data that Ritual reads to build your briefing.</li>
+      </ul>
+
+      <h3>What is sent to AI services</h3>
+      <p>When you use a briefing, Catch Me Up or a voice command, the text needed for that request is sent to <a href="https://groq.com/privacy-policy/" target="_blank" rel="noopener">Groq</a>. When you turn a screenshot into a task, that image is sent to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gemini</a>. Requests go straight from your phone using your own key, and each provider’s policy applies. On Gemini’s free tier, Google may use requests to improve its products, so avoid sending screenshots with sensitive details.</p>
+
+      <h3>Location</h3>
+      <p>Location is used on your phone for weather and place-based automations. It is never stored off your device or shared, except as a city name included in a briefing request.</p>
+
+      <h3>What we never do</h3>
+      <ul>
+        <li>Sell, rent or share your data.</li>
+        <li>Collect usage analytics or crash reports.</li>
+        <li>Show ads or include advertising SDKs.</li>
+      </ul>
+
+      <h3>Backups</h3>
+      <p>If Android backup is on, your Ritual settings may be included in your Google account backup, under Google’s terms.</p>
+
+      <h3>Deleting your data</h3>
+      <p>Clear Ritual’s storage in Android Settings or uninstall the app to remove everything it holds. Revoke your keys in the Groq and Google consoles to stop all access.</p>
+
+      <h3>Children</h3>
+      <p>Ritual is not directed at children under 13.</p>
+
+      <h3>Changes and contact</h3>
+      <p>Updates to this policy will be posted on this page with a new date. Questions go to <a href="https://github.com/Kanishk442/Ritual/issues" target="_blank" rel="noopener">GitHub Issues</a>.</p>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">Â© 2026 Kanishk Tomar</div></footer>
 
-<script>
-(function(){
-document.documentElement.classList.add('js');
-var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* scroll reveal + progress + active nav */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
-document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
-var bar=document.getElementById('bar'),links=[].slice.call(document.querySelectorAll('nav a'));
-var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-function onScroll(){
-var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
-bar.style.transform='scaleX('+p+')';
-var cur=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<window.innerHeight*.4)cur=i;});
-links.forEach(function(a,i){a.classList.toggle('on',i===cur);});
-}
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-if(RM)document.querySelectorAll('.viz svg').forEach(function(v){if(v.pauseAnimations)v.pauseAnimations();});
-var cp=document.getElementById('cp');
-if(cp)cp.addEventListener('click',function(){var m='kanishktomar17@gmail.com';
-function ok(){cp.textContent='Copied';setTimeout(function(){cp.textContent='Copy email';},1800);}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(ok,function(){prompt('Copy email',m);});}
-else{prompt('Copy email',m);}});
-/* skills marquee */
-var sk=['Python','TensorFlow','PyTorch','React','Node.js','Socket.IO','WebSockets','MongoDB','MySQL','Flask','C++','Java','JavaScript','AWS','Scikit-learn','Beamforming','REST APIs','Git'];
-var mq=document.getElementById('mq');mq.innerHTML=sk.concat(sk).map(function(s){return '<span>'+s+'</span>';}).join('');
-/* typed roles */
-var typed=document.getElementById('typed'),roles=['AI/ML engineer','Full-stack engineer'];
-if(RM){typed.textContent=roles[0]+' and '+roles[1].toLowerCase();}
-else{var ri=0,ci=0,del=false;(function type(){
-var w=roles[ri];ci+=del?-1:1;typed.textContent=w.slice(0,ci);
-var t=del?35:70;
-if(!del&&ci===w.length){del=true;t=1400;}
-else if(del&&ci===0){del=false;ri=(ri+1)%roles.length;t=300;}
-setTimeout(type,t);})();}
-/* phased array */
-var N=8,R=100,lobe=document.getElementById('lobe'),aim=document.getElementById('aim'),ang=document.getElementById('ang'),els=document.getElementById('els');
-for(var i=0;i<N;i++){var x=(i-(N-1)/2)*9;els.insertAdjacentHTML('beforeend','<rect x="'+(x-2.5)+'" y="2" width="5" height="7" rx="1"/>');}
-function af(t,t0){var p=Math.PI*(Math.sin(t)-Math.sin(t0)),d=Math.sin(p/2);return Math.abs(d)<1e-6?1:Math.abs(Math.sin(N*p/2)/(N*d));}
-function draw(deg){
-var t0=deg*Math.PI/180,pts=[];
-for(var a=-90;a<=90;a+=1){var t=a*Math.PI/180,r=R*(0.06+0.94*af(t,t0));pts.push((r*Math.sin(t)).toFixed(1)+' '+(-r*Math.cos(t)).toFixed(1));}
-lobe.setAttribute('d','M0 0L'+pts.join('L')+'Z');
-var ax=R*Math.sin(t0),ay=-R*Math.cos(t0);
-aim.setAttribute('x2',ax.toFixed(1));aim.setAttribute('y2',ay.toFixed(1));
-ang.textContent=(deg>0?'+':'')+Math.round(deg)+'Â°';
-}
-if(RM){draw(18);}
-else{var s=null;(function tick(ts){if(!s)s=ts;draw(26*Math.sin((ts-s)/2800));requestAnimationFrame(tick);})(0);}
-/* hero particle network */
-var cv=document.getElementById('net'),cx=cv.getContext('2d'),P=[],W,H,dpr=Math.min(devicePixelRatio||1,2),mx=-999,my=-999;
-function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
-var n=Math.round(W*H/16000);P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});}
-size();addEventListener('resize',size);
-cv.parentNode.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
-function net(){
-cx.clearRect(0,0,W,H);
-for(var i=0;i<P.length;i++){var a=P[i];if(!RM){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;}
-cx.fillStyle='rgba(120,200,255,.8)';cx.beginPath();cx.arc(a.x,a.y,1.5,0,6.283);cx.fill();
-for(var j=i+1;j<P.length;j++){var b=P[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
-if(d<14400){cx.strokeStyle='rgba(99,140,255,'+(0.5*(1-d/14400))+')';cx.lineWidth=.7;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
-var mdx=a.x-mx,mdy=a.y-my,md=mdx*mdx+mdy*mdy;
-if(md<22500){cx.strokeStyle='rgba(192,132,252,'+(0.7*(1-md/22500))+')';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mx,my);cx.stroke();}}
-if(!RM)requestAnimationFrame(net);
-}
-net();
-})();
-</script>
+<footer>
+  <div class="wrap">
+    <span style="display:flex;align-items:center;gap:10px"><svg width="24" height="24"><use href="#logo"/></svg>Ritual, by <a href="https://github.com/Kanishk442" target="_blank" rel="noopener">Kanishk Tomar</a></span>
+    <span><a href="#privacy">Privacy</a> &nbsp; <a href="https://github.com/Kanishk442/Ritual" target="_blank" rel="noopener">Source</a></span>
+  </div>
+</footer>
 </body>
 </html>
-
